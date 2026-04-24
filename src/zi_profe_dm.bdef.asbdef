@@ -1,0 +1,61 @@
+managed implementation in class z_cl_bp_i_profe_dm unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZI_PROFE_DM //alias <alias_name>
+persistent table zdm_profe
+draft table zdm_dprofe
+lock master total etag last_change_at
+authorization master ( instance )
+etag master last_change_at
+{
+  create ( authorization : global );
+  update;
+  delete;
+  field ( readonly : update ) id_profe;
+  field (readonly ) bono, pension, cant_est;
+
+
+  draft action Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action  Resume;
+  draft determine action Prepare;
+
+  association _protoest { create; with draft; }
+
+  mapping for zdm_profe corresponding;
+
+  determination bonosi on save { create; } //Solo se dispara cuando se crea el registro, despoues no se modifica
+  determination pensionsi on modify { field cant_est; } //Aqui va la casilla que al ser afectada dispara el metodo, es suficiente con poner unicamente la casilla,
+  side effects {
+    entity _protoest affects field cant_est; //
+    field cant_est affects field pension;
+  }
+
+}
+
+define behavior for ZI_EST_DM //alias <alias_name>
+persistent table zdm_est
+draft table zdm_dest
+lock dependent by _esttopro
+authorization dependent by _esttopro
+etag master last_change_at
+{
+  update;
+  delete;
+  field ( readonly : update )  id_estudiantes;
+  field ( readonly ) id_profe_est, estado;
+  association _esttopro {with draft;}
+
+  mapping for zdm_est corresponding;
+
+  determination apro on modify { field nota; }
+  determination contar_apro on modify { field estado; }
+  side effects {
+    field nota affects field estado;
+//    field estado affects field _esttopro.cant_est; //Intento de modificar la entidad padre pero toca desde la padre
+//    field estado affects entity _esttopro;         //Intento de modificar la entidad padre pero toca desde la padre
+  }
+
+}

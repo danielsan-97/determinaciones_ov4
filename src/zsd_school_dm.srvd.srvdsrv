@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service Definition Escuela'
+define service ZSD_SCHOOL_DM {
+  expose ZC_PROFE_DM as Profesor;
+  expose ZC_EST_DM   as Estudiantes;
+}

@@ -1,0 +1,52 @@
+@Metadata.layer: #CORE
+
+@UI.headerInfo:{
+    typeName: 'Estuidente', 
+    typeNamePlural: 'Estudiantes',
+    title: { type: #STANDARD , value: 'id_estudiantes'},
+             description: { type: #STANDARD, value: 'edad'}
+           }
+
+annotate entity ZC_EST_DM
+    with 
+{   @UI.facet: [{
+              id:'Estudiante',
+              purpose: #STANDARD,
+              type: #IDENTIFICATION_REFERENCE,
+              label: 'Estudiante',
+              position: 10
+             }]
+             
+//    @UI.lineItem: [{ position: 10, label: 'Vendedor' }]
+//    @UI.identification: [{ position: 10, label: 'Vendedor' }]
+    @UI.hidden: true    
+    id_profe_est;
+    
+    @UI.lineItem: [{ position: 20, label: 'CC Estudiante' }]
+    @UI.identification: [{ position: 20, label: 'CC Estudiante' }]
+    id_estudiantes;
+    
+    @UI.lineItem: [{ position: 30, label: 'Nota' }]
+    @UI.identification: [{ position: 30, label: 'Nota' }]
+    nota;
+    
+    @UI.lineItem: [{ position: 40, label: 'Edad' }]
+    @UI.identification: [{ position: 40, label: 'Edad' }]
+    edad;
+    
+    @UI.lineItem: [{ position: 50, label: 'Aprov/Reprov' }]
+    @UI.identification: [{ position: 50, label: 'Aprov/Reprov' }]
+    estado;
+    
+   @UI.hidden: true
+    created_by;
+    
+    @UI.hidden: true
+    created_at;
+    
+    @UI.hidden: true
+    last_changed_by;
+    
+    @UI.hidden: true
+    last_change_at;
+}

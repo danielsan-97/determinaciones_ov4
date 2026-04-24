@@ -1,0 +1,59 @@
+@Metadata.layer: #CORE
+
+@UI.headerInfo:{
+    typeName: 'Profesor', 
+    typeNamePlural: 'Profesores',
+    title: { type: #STANDARD , value: 'id_profe'},
+             description: { type: #STANDARD, value: 'edad_profe'}
+           }
+annotate entity ZC_PROFE_DM
+    with 
+{
+    @UI.facet: [{ 
+                id: 'Profesor', 
+                purpose: #STANDARD, 
+                position: 10,
+                label: 'Profesor',
+                type: #IDENTIFICATION_REFERENCE},
+               {
+                 id:'Estudiantes',
+                 purpose: #STANDARD,
+                 type: #LINEITEM_REFERENCE,
+                 label: 'Estudiantes',
+                 position: 20,
+                 targetElement: '_protoest'
+               }]
+    
+    @UI.lineItem: [{ position: 10, label: 'CC Profesor' }]
+    @UI.identification: [{ position: 10, label: 'CC Profesor' }]    
+    id_profe;
+    
+    @UI.lineItem: [{ position: 20, label: '# Estudiantes Aprobados' }]
+    @UI.identification: [{ position: 20, label: '# Estudiantes Aprobados' }]
+    cant_est;
+    
+    @UI.lineItem: [{ position: 30, label: 'Edad' }]
+    @UI.identification: [{ position: 30, label: 'Edad' }]
+    edad_profe;
+    
+    @UI.lineItem: [{ position: 40, label: 'Bono' }]
+    @UI.identification: [{ position: 40, label: 'Bono' }]
+    bono;
+    
+     @UI.lineItem: [{ position: 50, label: 'Pension' }]
+    @UI.identification: [{ position: 50, label: 'Pension' }]
+    pension;
+    
+    @UI.hidden: true
+    created_by;
+    
+    @UI.hidden: true
+    created_at;
+    
+    @UI.hidden: true
+    last_changed_by;
+    
+    @UI.hidden: true
+    last_change_at;
+
+}
